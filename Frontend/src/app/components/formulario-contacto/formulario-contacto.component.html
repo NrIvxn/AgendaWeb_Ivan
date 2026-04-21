@@ -1,0 +1,133 @@
+<div class="formulario-contacto-container">
+    <div class="formulario-header">
+      <button class="btn-volver" (click)="volver()">← Volver</button>
+      <h1>{{ esEdicion ? 'Editar Contacto' : 'Crear Nuevo Contacto' }}</h1>
+    </div>
+  
+    <form [formGroup]="formulario" (ngSubmit)="guardar()" class="formulario">
+      
+      <!-- Nombre -->
+      <div class="campo-formulario">
+        <label for="nombre">Nombre *</label>
+        <input 
+          type="text" 
+          id="nombre" 
+          formControlName="nombre" 
+          placeholder="Ej: Juan Pérez"
+          required>
+        <span class="error" *ngIf="formulario.get('nombre')?.invalid && formulario.get('nombre')?.touched">
+          El nombre es obligatorio
+        </span>
+      </div>
+  
+      <!-- Teléfono principal -->
+      <div class="campo-formulario">
+        <label for="telefono">Teléfono principal *</label>
+        <input 
+          type="tel" 
+          id="telefono" 
+          formControlName="telefono" 
+          placeholder="Ej: 612 345 678"
+          required>
+        <span class="error" *ngIf="formulario.get('telefono')?.invalid && formulario.get('telefono')?.touched">
+          El teléfono es obligatorio
+        </span>
+      </div>
+  
+      <!-- Teléfono secundario -->
+      <div class="campo-formulario">
+        <label for="telefono2">Teléfono secundario</label>
+        <input 
+          type="tel" 
+          id="telefono2" 
+          formControlName="telefono2" 
+          placeholder="Ej: 954 222 333">
+      </div>
+  
+      <!-- Email -->
+      <div class="campo-formulario">
+        <label for="email">Email</label>
+        <input 
+          type="email" 
+          id="email" 
+          formControlName="email" 
+          placeholder="Ej: juan@gmail.com">
+        <span class="error" *ngIf="formulario.get('email')?.invalid && formulario.get('email')?.touched">
+          Email no válido
+        </span>
+      </div>
+  
+      <!-- Dirección -->
+      <div class="campo-formulario">
+        <label for="direccion">Dirección</label>
+        <input 
+          type="text" 
+          id="direccion" 
+          formControlName="direccion" 
+          placeholder="Ej: Calle Mayor 12, Sevilla">
+      </div>
+  
+      <!-- Fecha de nacimiento -->
+      <div class="campo-formulario">
+        <label for="fecha_nacimiento">Fecha de nacimiento</label>
+        <input 
+          type="date" 
+          id="fecha_nacimiento" 
+          formControlName="fecha_nacimiento">
+      </div>
+  
+      <!-- Categoría -->
+      <div class="campo-formulario">
+        <label for="categoria_id">Categoría</label>
+        <select id="categoria_id" formControlName="categoria_id">
+          <option value="">-- Seleccionar categoría --</option>
+          <option *ngFor="let cat of categorias" [value]="cat.id">
+            {{ cat.nombre }}
+          </option>
+        </select>
+      </div>
+  
+      <!-- Imagen -->
+      <div class="campo-formulario">
+        <label for="imagen">Imagen</label>
+        <input 
+          type="file" 
+          id="imagen" 
+          (change)="onImagenSeleccionada($event)"
+          accept="image/jpeg,image/png,image/webp">
+        <div class="preview-imagen" *ngIf="imagenPreview">
+          <img [src]="imagenPreview" alt="Preview">
+          <button type="button" class="btn-eliminar-imagen" (click)="eliminarImagen()">✕</button>
+        </div>
+      </div>
+  
+      <!-- Notas -->
+      <div class="campo-formulario">
+        <label for="notas">Notas</label>
+        <textarea 
+          id="notas" 
+          formControlName="notas" 
+          placeholder="Añade notas sobre este contacto"
+          rows="4"></textarea>
+      </div>
+  
+      <!-- Favorito -->
+      <div class="campo-formulario checkbox">
+        <input 
+          type="checkbox" 
+          id="favorito" 
+          formControlName="favorito">
+        <label for="favorito">⭐ Añadir a favoritos</label>
+      </div>
+  
+      <!-- Botones -->
+      <div class="botones-formulario">
+        <button type="submit" class="btn btn-guardar" [disabled]="formulario.invalid">
+          💾 {{ esEdicion ? 'Actualizar' : 'Crear' }} Contacto
+        </button>
+        <button type="button" class="btn btn-cancelar" (click)="volver()">
+          ❌ Cancelar
+        </button>
+      </div>
+    </form>
+  </div>

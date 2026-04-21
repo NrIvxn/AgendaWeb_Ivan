@@ -1,0 +1,14 @@
+Desarrollo Frontend con Angular y Typescript: Creación de aplicaciones 
+
+Hamza
+
+Agentes de IA: OpenClaude,Copilot
+
+Crear agenda de contactos para crearlos, editarlos y eliminarlos.
+Front en Angular, Back en Node.
+Nombre, numero, imagen, Notas, tareas.
+
+ORDEN:
+1. MySQL
+2. Node (Backend)
+3. Angular (FrontEnd)

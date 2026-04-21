@@ -1,0 +1,89 @@
+<div class="lista-contactos-container">
+    <div class="lista-header">
+      <h1>📇 Agenda de Contactos</h1>
+      <button class="btn btn-nuevo" (click)="nuevoContacto()">➕ Nuevo Contacto</button>
+    </div>
+  
+    <!-- Buscador y filtros -->
+    <div class="filtros">
+      <input 
+        type="text" 
+        class="buscador" 
+        placeholder="🔍 Buscar por nombre, teléfono o email..."
+        [(ngModel)]="buscar"
+        (ngModelChange)="aplicarFiltros()">
+  
+      <select class="filtro-categoria" [(ngModel)]="categoriaFiltro" (ngModelChange)="aplicarFiltros()">
+        <option value="">Todas las categorías</option>
+        <option *ngFor="let cat of categorias" [value]="cat.id">
+          {{ cat.nombre }}
+        </option>
+      </select>
+  
+      <button class="btn-filtro-favoritos" 
+        [class.activo]="soloFavoritos"
+        (click)="toggleFavoritos()">
+        {{ soloFavoritos ? '⭐ Solo favoritos' : '☆ Todos' }}
+      </button>
+    </div>
+  
+    <!-- Mensaje si no hay contactos -->
+    <div class="sin-contactos" *ngIf="contactosFiltrados.length === 0">
+      <p>{{ buscar || categoriaFiltro ? 'No se encontraron contactos' : 'No hay contactos aún' }}</p>
+    </div>
+  
+    <!-- Lista de contactos -->
+    <div class="lista-contactos" *ngIf="contactosFiltrados.length > 0">
+      <div class="contacto-card" *ngFor="let contacto of contactosFiltrados" (click)="verDetalle(contacto.id)">
+        
+        <!-- Imagen -->
+        <div class="contacto-imagen">
+          <img *ngIf="contacto.imagen_url" [src]="contacto.imagen_url" alt="Foto de {{ contacto.nombre }}">
+          <div *ngIf="!contacto.imagen_url" class="sin-imagen">
+            <span>Sin foto</span>
+          </div>
+          <span class="favorito-badge" *ngIf="contacto.favorito">⭐</span>
+        </div>
+  
+        <!-- Información -->
+        <div class="contacto-info">
+          <h3>{{ contacto.nombre }}</h3>
+          <p class="telefono">📱 {{ contacto.telefono }}</p>
+          <p class="email" *ngIf="contacto.email">✉️ {{ contacto.email }}</p>
+          <p class="categoria" *ngIf="contacto.categoria_nombre">
+            <span class="badge">{{ contacto.categoria_nombre }}</span>
+          </p>
+        </div>
+  
+        <!-- Botones rápidos -->
+        <div class="contacto-acciones">
+          <button class="btn-accion btn-editar" (click)="editar(contacto.id, $event)" title="Editar">
+            ✏️
+          </button>
+          <button class="btn-accion btn-eliminar" (click)="eliminar(contacto.id, $event)" title="Eliminar">
+            🗑️
+          </button>
+          <button class="btn-accion btn-favorito" 
+            [class.favorito]="contacto.favorito"
+            (click)="toggleFavorito(contacto.id, $event)" 
+            title="Favorito">
+            {{ contacto.favorito ? '⭐' : '☆' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Próximos cumpleaños -->
+    <div class="cumpleanos-section" *ngIf="proximosCumpleanos.length > 0">
+      <h2>🎂 Próximos Cumpleaños (30 días)</h2>
+      <div class="cumpleanos-lista">
+        <div class="cumpleano-item" *ngFor="let cumple of proximosCumpleanos">
+          <img *ngIf="cumple.imagen_url" [src]="cumple.imagen_url" [alt]="cumple.nombre">
+          <div class="cumpleano-info">
+            <p><strong>{{ cumple.nombre }}</strong></p>
+            <p>{{ cumple.dia_mes }} ({{ cumple.edad }} años)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

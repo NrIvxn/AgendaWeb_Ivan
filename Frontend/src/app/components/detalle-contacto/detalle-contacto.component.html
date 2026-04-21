@@ -1,0 +1,72 @@
+<div class="detalle-contacto-container">
+    <div class="detalle-header">
+      <button class="btn-volver" (click)="volver()">← Volver</button>
+      <h1>Detalles del Contacto</h1>
+    </div>
+  
+    <div class="detalle-content" *ngIf="contacto">
+      <!-- Imagen -->
+      <div class="detalle-imagen">
+        <img *ngIf="contacto.imagen_url" [src]="contacto.imagen_url" alt="Foto de {{ contacto.nombre }}">
+        <div *ngIf="!contacto.imagen_url" class="sin-imagen">
+          <span>Sin imagen</span>
+        </div>
+      </div>
+  
+      <!-- Información principal -->
+      <div class="detalle-info">
+        <h2>{{ contacto.nombre }}</h2>
+        <p class="categoria" *ngIf="contacto.categoria_nombre">
+          <strong>Categoría:</strong> {{ contacto.categoria_nombre }}
+        </p>
+  
+        <!-- Teléfonos -->
+        <div class="campo">
+          <strong>📱 Teléfono principal:</strong>
+          <p>{{ contacto.telefono }}</p>
+        </div>
+  
+        <div class="campo" *ngIf="contacto.telefono2">
+          <strong>📱 Teléfono secundario:</strong>
+          <p>{{ contacto.telefono2 }}</p>
+        </div>
+  
+        <!-- Email -->
+        <div class="campo" *ngIf="contacto.email">
+          <strong>✉️ Email:</strong>
+          <p>{{ contacto.email }}</p>
+        </div>
+  
+        <!-- Dirección -->
+        <div class="campo" *ngIf="contacto.direccion">
+          <strong>📍 Dirección:</strong>
+          <p>{{ contacto.direccion }}</p>
+        </div>
+  
+        <!-- Fecha de nacimiento -->
+        <div class="campo" *ngIf="contacto.fecha_nacimiento">
+          <strong>🎂 Fecha de nacimiento:</strong>
+          <p>{{ contacto.fecha_nacimiento }}</p>
+        </div>
+  
+        <!-- Notas -->
+        <div class="campo" *ngIf="contacto.notas">
+          <strong>📝 Notas:</strong>
+          <p>{{ contacto.notas }}</p>
+        </div>
+  
+        <!-- Botones de acción -->
+        <div class="botones-accion">
+          <button class="btn btn-editar" (click)="editar()">✏️ Editar</button>
+          <button class="btn btn-eliminar" (click)="eliminar()">🗑️ Eliminar</button>
+          <button class="btn btn-favorito" [class.favorito]="contacto.favorito" (click)="toggleFavorito()">
+            {{ contacto.favorito ? '⭐ Favorito' : '☆ Añadir a favoritos' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="sin-contacto" *ngIf="!contacto">
+      <p>Contacto no encontrado</p>
+    </div>
+  </div>

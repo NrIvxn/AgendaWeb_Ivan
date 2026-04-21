@@ -1,0 +1,99 @@
+.detalle-contacto-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 20px;
+  }
+  
+  .detalle-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+  }
+  
+  .btn-volver {
+    background: none;
+    border: none;
+    font-size: 16px;
+    cursor: pointer;
+    color: #007bff;
+  }
+  
+  .detalle-imagen {
+    width: 200px;
+    height: 200px;
+    margin: 0 auto 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #f0f0f0;
+  }
+  
+  .detalle-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .sin-imagen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;;
+    background: #ddd;
+  }
+  
+  .campo {
+    margin: 20px 0;
+  }
+  
+  .campo strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+  }
+  
+  .campo p {
+    margin: 0;
+    color: #666;
+  }
+  
+  .botones-accion {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+  
+  .btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+  }
+  
+  .btn-editar {
+    background: #007bff;
+    color: white;
+  }
+  
+  .btn-eliminar {
+    background: #dc3545;
+    color: white;
+  }
+  
+  .btn-favorito {
+    background: #ffc107;
+    color: white;
+  }
+  
+  .btn-favorito.favorito {
+    background: #ff9800;
+  }
+  
+  .sin-contacto {
+    text-align: center;
+    padding: 40px;
+    color: #999;
+  }
